@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuratore Infissi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="header">
+    <h1>Configuratore Infissi</h1>
+    <p>Compila tutti i passaggi per generare il preventivo</p>
+  </div>
+
+  <div class="steps">
+    <div class="step attivo" id="step-1">1. Cliente</div>
+    <div class="step" id="step-2">2. Profilo</div>
+    <div class="step" id="step-3">3. Supplementi</div>
+    <div class="step" id="step-4">4. Vetri</div>
+    <div class="step" id="step-5">5. Riepilogo</div>
+  </div>
+
+  <!-- SEZIONE 1: ANAGRAFICA CLIENTE -->
+  <div class="sezione visibile" id="sezione-1">
+    <p class="sezione-titolo">Dati Cliente</p>
+
+    <div class="campo">
+      <label for="nome">Nome e Cognome</label>
+      <input type="text" id="nome" placeholder="Mario Rossi">
+    </div>
+
+    <div class="campo">
+      <label for="telefono">Telefono</label>
+      <input type="tel" id="telefono" placeholder="+39 333 000 0000">
+    </div>
+
+    <div class="campo">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="mario@email.com">
+    </div>
+
+    <div class="campo">
+      <label for="indirizzo">Indirizzo Cantiere</label>
+      <input type="text" id="indirizzo" placeholder="Via Roma 1, Palermo">
+    </div>
+
+    <div class="nav-bottoni">
+      <button class="btn btn-primario" id="avanti-1">Avanti →</button>
+    </div>
+  </div>
+
+  <!-- SEZIONE 2: PROFILO INFISSO -->
+  <div class="sezione" id="sezione-2">
+    <p class="sezione-titolo">Configurazione Profilo</p>
+
+    <div class="griglia-2">
+      <div class="campo">
+        <label for="marchio">Marchio</label>
+        <select id="marchio">
+          <option value="aluk">Aluk</option>
+          <option value="toma">To.Ma</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="tipo">Tipo</label>
+        <select id="tipo">
+          <option value="finestra">Finestra</option>
+          <option value="porta">Porta</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="ante">Ante</label>
+        <select id="ante">
+          <option value="1">1 Anta</option>
+          <option value="2">2 Ante</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="tipologia">Tipologia</label>
+        <select id="tipologia">
+          <option value="battente">Battente</option>
+          <option value="scorrevole">Scorrevole</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="larghezza">Larghezza (mm)</label>
+        <input type="number" id="larghezza" placeholder="es. 900">
+      </div>
+
+      <div class="campo">
+        <label for="altezza">Altezza (mm)</label>
+        <input type="number" id="altezza" placeholder="es. 1200">
+      </div>
+    </div>
+
+    <button class="btn btn-calcola" id="calcola">Calcola Prezzo Profili</button>
+
+    <div class="card-prezzo">
+      <span class="etichetta">Prezzo Profili</span>
+      <span class="valore">€ <span id="output">—</span></span>
+    </div>
+
+    <div class="nav-bottoni">
+      <button class="btn btn-secondario" id="indietro-2">← Indietro</button>
+      <button class="btn btn-primario" id="avanti-2">Avanti →</button>
+    </div>
+  </div>
+
+  <!-- SEZIONE 3: SUPPLEMENTI -->
+  <div class="sezione" id="sezione-3">
+    <p class="sezione-titolo">Supplementi</p>
+
+    <div class="campo">
+      <label for="kit">Kit Anta/Ribalta</label>
+      <select id="kit">
+        <option value="si">Sì</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="serratura">Serratura</label>
+      <select id="serratura">
+        <option value="no">Nessuna</option>
+        <option value="cilindroStandard">Cilindro Standard</option>
+        <option value="riarmoAutomatico">Riarmo Automatico Meccanico</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="colore">Colore</label>
+      <select id="colore">
+        <option value="standard">Standard</option>
+        <option value="tintaUnita">Tinta Unita</option>
+        <option value="legno">Legno</option>
+      </select>
+    </div>
+
+    <button class="btn btn-calcola" id="calcolaAggiunzioni">Calcola Supplementi</button>
+
+    <div class="card-prezzo">
+      <span class="etichetta">Prezzo Senza Vetri</span>
+      <span class="valore">€ <span id="outputFinale">—</span></span>
+    </div>
+
+    <div class="nav-bottoni">
+      <button class="btn btn-secondario" id="indietro-3">← Indietro</button>
+      <button class="btn btn-primario" id="avanti-3">Avanti →</button>
+    </div>
+  </div>
+
+  <!-- SEZIONE 4: VETRI -->
+  <div class="sezione" id="sezione-4">
+    <p class="sezione-titolo">Configurazione Vetri</p>
+
+    <div class="campo">
+      <label for="triplo">Triplo Vetro</label>
+      <select id="triplo">
+        <option value="no">No</option>
+        <option value="si">Sì</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="tipoVetro">Tipologia Vetro</label>
+      <select id="tipoVetro">
+        <option value="4t">Temprato 4mm</option>
+        <option value="33.1">33.1</option>
+        <option value="6t">Temprato 6mm</option>
+        <option value="44.1">44.1</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="ornamento">Ornamento</label>
+      <select id="ornamento">
+        <option value="no">Nessuno</option>
+        <option value="satinato">Satinato</option>
+        <option value="ornamentoC">Ornamento C</option>
+      </select>
+    </div>
+
+    <button class="btn btn-calcola" id="calcolaVetro">Calcola Vetri</button>
+
+    <div class="card-prezzo">
+      <span class="etichetta">Prezzo Vetri</span>
+      <span class="valore">€ <span id="outputVetri">—</span></span>
+    </div>
+
+    <div class="nav-bottoni">
+      <button class="btn btn-secondario" id="indietro-4">← Indietro</button>
+      <button class="btn btn-primario" id="avanti-4">Avanti →</button>
+    </div>
+  </div>
+
+  <!-- SEZIONE 5: RIEPILOGO -->
+  <div class="sezione" id="sezione-5">
+    <p class="sezione-titolo">Riepilogo Preventivo</p>
+
+    <div class="riepilogo">
+      <div class="riepilogo-riga">
+        <span class="etichetta">Cliente</span>
+        <span class="valore" id="riepilogo-cliente">—</span>
+      </div>
+      <div class="riepilogo-riga">
+        <span class="etichetta">Email</span>
+        <span class="valore" id="riepilogo-email">—</span>
+      </div>
+      <div class="riepilogo-riga">
+        <span class="etichetta">Prodotto</span>
+        <span class="valore" id="riepilogo-prodotto">—</span>
+      </div>
+      <div class="riepilogo-riga">
+        <span class="etichetta">Profilo + Supplementi</span>
+        <span class="valore" id="riepilogo-profilo">€ —</span>
+      </div>
+      <div class="riepilogo-riga">
+        <span class="etichetta">Vetri</span>
+        <span class="valore" id="riepilogo-vetri">€ —</span>
+      </div>
+      <div class="riepilogo-riga">
+        <span class="etichetta">Totale</span>
+        <span class="valore" id="lastPrice">€ —</span>
+      </div>
+    </div>
+
+    <div class="nav-bottoni">
+      <button class="btn btn-secondario" id="indietro-5">← Indietro</button>
+      <button class="btn btn-primario" id="lastButton">Invia Preventivo</button>
+    </div>
+  </div>
+
+  <script src="Conf.js"></script>
+</body>
+</html>
