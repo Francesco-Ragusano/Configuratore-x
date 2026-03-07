@@ -68,7 +68,6 @@ document.addEventListener("DOMContentLoaded", function () {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        tipo: 'personal_trainer',
         nome_cliente: document.getElementById('nome').value,
         cognome: document.getElementById('cognome').value,
         telefono: document.getElementById('telefono').value,
