@@ -43,7 +43,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Popola riepilogo
-    document.getElementById('r-nome').textContent = document.getElementById('nome').value + ' ' + document.getElementById('cognome').value;
+    document.getElementById('r-nome').textContent = document.getElementById('nome').value;
+    document.getElementById('r-cognome').textContent = document.getElementById('cognome').value;
     document.getElementById('r-email').textContent = document.getElementById('email').value;
     document.getElementById('r-telefono').textContent = document.getElementById('telefono').value || '—';
     document.getElementById('r-sesso').textContent = document.getElementById('sesso').value;
