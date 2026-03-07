@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scheda Cliente — Personal Trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="header">
+    <h1>Scheda Cliente</h1>
+    <p>Compila tutti i passaggi per creare il profilo</p>
+  </div>
+
+  <div class="steps">
+    <div class="step attivo" id="step-1">1. Anagrafica</div>
+    <div class="step" id="step-2">2. Obiettivi</div>
+    <div class="step" id="step-3">3. Costituzione</div>
+    <div class="step" id="step-4">4. Riepilogo</div>
+  </div>
+
+  <!-- SEZIONE 1: ANAGRAFICA -->
+  <div class="sezione visibile" id="sezione-1">
+    <p class="sezione-titolo">Dati Cliente</p>
+
+    <div class="campo">
+      <label for="nome">Nome e Cognome</label>
+      <input type="text" id="nome" placeholder="Mario Rossi">
+    </div>
+
+    <div class="campo">
+      <label for="telefono">Telefono</label>
+      <input type="tel" id="telefono" placeholder="+39 333 000 0000">
+    </div>
+
+    <div class="campo">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="mario@email.com">
+    </div>
+
+    <div class="campo">
+      <label for="sesso">Sesso</label>
+      <select id="sesso">
+        <option value="maschio">Maschio</option>
+        <option value="femmina">Femmina</option>
+        <option value="altro">Altro</option>
+      </select>
+    </div>
+
+    <div class="nav-bottoni">
+      <button class="btn btn-primario" id="avanti-1">Avanti →</button>
+    </div>
+  </div>
+
+  <!-- SEZIONE 2: OBIETTIVI -->
+  <div class="sezione" id="sezione-2">
+    <p class="sezione-titolo">Obiettivi di Allenamento</p>
+
+    <div class="campo">
+      <label for="obiettivo">Obiettivo Principale</label>
+      <select id="obiettivo">
+        <option value="dimagrimento">Dimagrimento</option>
+        <option value="massa">Massa Muscolare</option>
+        <option value="tonificazione">Tonificazione</option>
+        <option value="resistenza">Resistenza</option>
+        <option value="mobilita">Mobilità e Flessibilità</option>
+        <option value="benessere">Benessere Generale</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="sessioni">Sessioni a Settimana</label>
+      <select id="sessioni">
+        <option value="1">1 sessione</option>
+        <option value="2">2 sessioni</option>
+        <option value="3">3 sessioni</option>
+        <option value="4+">4 o più sessioni</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="durata">Durata Sessione</label>
+      <select id="durata">
+        <option value="30min">30 minuti</option>
+        <option value="45min">45 minuti</option>
+        <option value="60min">60 minuti</option>
+        <option value="90min">90 minuti</option>
+      </select>
+    </div>
+
+    <div class="nav-bottoni">
+      <button class="btn btn-secondario" id="indietro-2">← Indietro</button>
+      <button class="btn btn-primario" id="avanti-2">Avanti →</button>
+    </div>
+  </div>
+
+  <!-- SEZIONE 3: COSTITUZIONE -->
+  <div class="sezione" id="sezione-3">
+    <p class="sezione-titolo">Costituzione Corporea</p>
+
+    <div class="griglia-2">
+      <div class="campo">
+        <label for="eta">Età</label>
+        <input type="number" id="eta" placeholder="es. 28">
+      </div>
+
+      <div class="campo">
+        <label for="altezza">Altezza (cm)</label>
+        <input type="number" id="altezza" placeholder="es. 175">
+      </div>
+
+      <div class="campo">
+        <label for="peso">Peso (kg)</label>
+        <input type="number" id="peso" placeholder="es. 72">
+      </div>
+
+      <div class="campo">
+        <label for="esperienza">Esperienza</label>
+        <select id="esperienza">
+          <option value="principiante">Principiante</option>
+          <option value="intermedio">Intermedio</option>
+          <option value="avanzato">Avanzato</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="note">Note Libere</label>
+      <textarea id="note" placeholder="Infortuni, limitazioni fisiche, preferenze..."></textarea>
+    </div>
+
+    <div class="nav-bottoni">
+      <button class="btn btn-secondario" id="indietro-3">← Indietro</button>
+      <button class="btn btn-primario" id="avanti-3">Avanti →</button>
+    </div>
+  </div>
+
+  <!-- SEZIONE 4: RIEPILOGO -->
+  <div class="sezione" id="sezione-4">
+    <p class="sezione-titolo">Riepilogo Scheda</p>
+
+    <div class="riepilogo">
+      <div class="riepilogo-riga">
+        <span class="etichetta">Nome</span>
+        <span class="valore" id="r-nome">—</span>
+      </div>
+      <div class="riepilogo-riga">
+        <span class="etichetta">Email</span>
+        <span class="valore" id="r-email">—</span>
+      </div>
+      <div class="riepilogo-riga">
+        <span class="etichetta">Telefono</span>
+        <span class="valore" id="r-telefono">—</span>
+      </div>
+      <div class="riepilogo-riga">
+        <span class="etichetta">Sesso</span>
+        <span class="valore" id="r-sesso">—</span>
+      </div>
+      <div class="riepilogo-riga">
+        <span class="etichetta">Obiettivo</span>
+        <span class="valore" id="r-obiettivo">—</span>
+      </div>
+      <div class="riepilogo-riga">
+        <span class="etichetta">Sessioni / Durata</span>
+        <span class="valore" id="r-sessioni">—</span>
+      </div>
+      <div class="riepilogo-riga">
+        <span class="etichetta">Età / Altezza / Peso</span>
+        <span class="valore" id="r-corporeo">—</span>
+      </div>
+      <div class="riepilogo-riga">
+        <span class="etichetta">Esperienza</span>
+        <span class="valore" id="r-esperienza">—</span>
+      </div>
+      <div class="riepilogo-riga">
+        <span class="etichetta">Note</span>
+        <span class="valore" id="r-note">—</span>
+      </div>
+    </div>
+
+    <div class="nav-bottoni">
+      <button class="btn btn-secondario" id="indietro-4">← Indietro</button>
+      <button class="btn btn-primario" id="invia">Salva Scheda Cliente</button>
+    </div>
+  </div>
+
+  <script src="pt.js"></script>
+</body>
+</html>
