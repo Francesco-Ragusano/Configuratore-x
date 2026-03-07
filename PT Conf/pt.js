@@ -20,9 +20,10 @@ document.addEventListener("DOMContentLoaded", function () {
   // NAVIGAZIONE
   document.getElementById('avanti-1').addEventListener('click', () => {
     const nome = document.getElementById('nome').value.trim();
+    const cognome = document.getElementById('cognome').value.trim();
     const email = document.getElementById('email').value.trim();
-    if (!nome || !email) {
-      alert('Inserisci almeno nome e email del cliente.');
+    if (!nome || !cognome || !email) {
+      alert('Inserisci almeno nome, cognome e email del cliente.');
       return;
     }
     mostraSezione(2);
@@ -42,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Popola riepilogo
-    document.getElementById('r-nome').textContent = document.getElementById('nome').value;
+    document.getElementById('r-nome').textContent = document.getElementById('nome').value + ' ' + document.getElementById('cognome').value;
     document.getElementById('r-email').textContent = document.getElementById('email').value;
     document.getElementById('r-telefono').textContent = document.getElementById('telefono').value || '—';
     document.getElementById('r-sesso').textContent = document.getElementById('sesso').value;
@@ -68,6 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
       body: JSON.stringify({
         tipo: 'personal_trainer',
         nome_cliente: document.getElementById('nome').value,
+        cognome: document.getElementById('cognome').value,
         telefono: document.getElementById('telefono').value,
         email: document.getElementById('email').value,
         sesso: document.getElementById('sesso').value,
